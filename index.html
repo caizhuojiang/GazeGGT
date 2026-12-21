@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GazeGGT: Geometry-Grounded Transformer for Uncalibrated Multi-View Gaze Estimation</title>
+<meta name="description" content="GazeGGT: calibration-free multi-view gaze estimation with a geometry-grounded transformer.">
+<style>
+  body{font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#222;line-height:1.6;margin:0;background:#fff}
+  main{max-width:880px;margin:0 auto;padding:32px 20px 64px}
+  h1{font-size:2rem;line-height:1.25;text-align:center;margin:.3em 0}
+  h2{margin-top:2em;border-bottom:1px solid #ddd;padding-bottom:.2em}
+  .authors,.affil,.venue{text-align:center}
+  .authors{font-size:1.1rem;margin-top:1em}
+  .affil{color:#555;font-size:.95rem}
+  .venue{margin-top:.6em;font-weight:600}
+  .links{text-align:center;margin:1.2em 0}
+  .links a{display:inline-block;margin:.2em;padding:.45em 1em;border-radius:999px;background:#222;color:#fff;text-decoration:none;font-size:.95rem}
+  .links a.off{background:#bbb;pointer-events:none}
+  img{max-width:100%;height:auto;display:block;margin:1em auto}
+  figcaption{font-size:.9rem;color:#555;text-align:center}
+  figure{margin:1.5em 0}
+  pre{background:#f5f5f5;padding:1em;overflow:auto;border-radius:6px;font-size:.85rem}
+  p.abs{text-align:justify}
+</style>
+</head>
+<body>
+<main>
+  <h1>GazeGGT: Geometry-Grounded Transformer for Uncalibrated Multi-View Gaze Estimation</h1>
+  <div class="authors">Zhuojiang Cai<sup>1,2</sup> &nbsp; Zeyu Chen<sup>1,2</sup> &nbsp; Enkeleda Thaqi<sup>1,2</sup> &nbsp; Enkelejda Kasneci<sup>1,2</sup></div>
+  <div class="affil"><sup>1</sup>Technical University of Munich &nbsp; <sup>2</sup>Munich Center for Machine Learning (MCML)</div>
+  <div class="venue">ICLR 2027</div>
+  <div class="links">
+    <a class="off" href="#">Paper (coming soon)</a>
+    <a class="off" href="#">arXiv (coming soon)</a>
+    <a class="off" href="#">Code (coming soon)</a>
+  </div>
+
+  <figure>
+    <img src="assets/teaser.png" alt="GazeGGT teaser">
+    <figcaption><b>Feed-forward multi-view gaze estimation via GazeGGT.</b> Without camera calibration or extrinsics, our multi-view gaze transformer supports unconstrained camera layouts and arbitrary view counts, where adding views naturally expands coverage while boosting gaze accuracy.</figcaption>
+  </figure>
+
+  <h2>Abstract</h2>
+  <p class="abs">Robust 3D gaze estimation remains challenging because monocular appearance cues are inherently under-constrained: eye visibility, head pose, and self-occlusion can make the same gaze direction appear substantially different across views. Multi-view observations offer a natural remedy, but existing multi-view gaze estimators typically depend on fixed camera layouts, calibrated cameras, or test-time adaptation, limiting their applicability in flexible real-world environments. We study the underexplored problem of uncalibrated multi-view gaze estimation, where multiple synchronized face observations are available but camera intrinsics, extrinsics, and view configurations are unknown at inference. We propose <i>GazeGGT</i>, a geometry-grounded transformer for unconstrained, calibration-free multi-view gaze estimation. GazeGGT encodes an arbitrary view number of face crops into per-view features and employs alternating multi-view attention to fuse information across views, followed by separate decoders for per-view 3D gaze directions and camera poses. Unlike prior multi-view methods, GazeGGT requires no camera parameters and naturally supports a variable number of input views, enabling flexible camera configurations. We further introduce a <i>Geometry-Grounded Supervision Paradigm</i> that jointly supervises gaze and camera pose predictions, providing the geometric grounding necessary for accurate calibration-free gaze estimation. Experiments show that GazeGGT achieves competitive performance in both single-view and dual-view settings and consistently benefits from increasing numbers of input views. Ablation studies further demonstrate the importance of the Geometry-Grounded Supervision Paradigm for calibration-free estimation. Our results establish a practical and extensible approach to gaze estimation in unconstrained multi-camera environments.</p>
+
+  <h2>Method</h2>
+  <figure>
+    <img src="assets/gazeggt.png" alt="GazeGGT architecture">
+    <figcaption>GazeGGT encodes an arbitrary number of face crops, fuses them with alternating multi-view attention, and decodes per-view 3D gaze and camera poses with separate heads.</figcaption>
+  </figure>
+
+  <h2>BibTeX</h2>
+  <pre>@inproceedings{cai2027gazeggt,
+  title     = {GazeGGT: Geometry-Grounded Transformer for Uncalibrated Multi-View Gaze Estimation},
+  author    = {Cai, Zhuojiang and Chen, Zeyu and Thaqi, Enkeleda and Kasneci, Enkelejda},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
+}</pre>
+</main>
+</body>
+</html>
